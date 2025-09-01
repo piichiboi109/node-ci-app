@@ -1,0 +1,27 @@
+name: Node.JS Ci
+on: 
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: action/checkout@v4
+        
+      - name: Setup Node.JS
+        uses: actions/setup-node@v4
+        with: 
+          node-version: '18'
+
+      - name: Install Depedencies
+        run : npm install
+
+      - name: Run test
+        run: npm test
+  
+  
